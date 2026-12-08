@@ -1,49 +1,27 @@
 package tests.api;
 
 import adapters.HouseAdapter;
-import adapters.UserAdapter;
 import dto.api.House;
-import dto.api.Lodger;
-import dto.api.ParkingPlace;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.util.List;
-
 @Owner("Бессолицын Игорь")
 public class HouseTest {
 
     long id;
+    private HouseAdapter houseAdapter = new HouseAdapter();
 
     @Test(priority = 1,
             description = "Создание нового дома с жильцами и парковочными местами")
     @Description("Проверка создания дома с параметрами: 3 этажа, цена 123124, " +
             "2 парковочных места (1 теплое), 1 жилец (Tom O`Nil, 44 года)")
     public void createHouse() {
-        HouseAdapter houseAdapter = new HouseAdapter();
-        House house = House.builder()
-                .id(23)
+
+        House house = ApiTestFactory.aHouse()
                 .floorCount(3)
                 .price(123124)
-                .parkingPlaces(List.of(
-                        ParkingPlace.builder()
-                                .id(2)
-                                .isWarm(true)
-                                .isCovered(false)
-                                .placesCount(412)
-                                .build()
-                ))
-                .lodgers(List.of(
-                        Lodger.builder()
-                                .id(32)
-                                .firstName("Tom")
-                                .secondName("O`Nil")
-                                .age(44)
-                                .sex("MALE")
-                                .build()
-                ))
                 .build();
         House rs = houseAdapter.createHouse(house);
         id = rs.getId();
@@ -63,28 +41,8 @@ public class HouseTest {
             description = "Обновление информации о доме")
     @Description("Изменение цены дома с 123124 на 99999 и проверка обновления")
     public void updateHouse() {
-        HouseAdapter houseAdapter = new HouseAdapter();
-        House house = House.builder()
-                .id(23)
-                .floorCount(3)
+        House house = ApiTestFactory.aHouse()
                 .price(99999)
-                .parkingPlaces(List.of(
-                        ParkingPlace.builder()
-                                .id(2)
-                                .isWarm(true)
-                                .isCovered(false)
-                                .placesCount(412)
-                                .build()
-                ))
-                .lodgers(List.of(
-                        Lodger.builder()
-                                .id(32)
-                                .firstName("Tom")
-                                .secondName("O`Nil")
-                                .age(44)
-                                .sex("MALE")
-                                .build()
-                ))
                 .build();
         House update = houseAdapter.updateHouse(house, id);
         Assert.assertEquals(update.getPrice(), 99999);

@@ -10,23 +10,25 @@ import lombok.extern.jackson.Jacksonized;
 @Data
 @Builder
 public class ParkingPlace {
-    @SerializedName("id")
-    @Expose
-    @Builder.Default
-    private Integer id = 0;
+    @Expose(serialize = false)
+    private final Integer id;
 
     @SerializedName("isWarm")
     @Expose
-    @Builder.Default
-    private Boolean isWarm = false;
+    private final Boolean isWarm;
 
     @SerializedName("isCovered")
     @Expose
-    @Builder.Default
-    private Boolean isCovered = false;
+    private final Boolean isCovered;
 
     @SerializedName("placesCount")
     @Expose
-    @Builder.Default
-    private Integer placesCount = 1;
+    private final Integer placesCount;
+
+    public ParkingPlace(Integer id, Boolean isWarm, Boolean isCovered, Integer placesCount) {
+        this.id = id;
+        this.isWarm = isWarm != null ? isWarm : true;
+        this.isCovered = isCovered != null ? isCovered : false;
+        this.placesCount = placesCount != null ? placesCount : 1;
+    }
 }

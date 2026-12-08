@@ -12,31 +12,25 @@ import lombok.extern.jackson.Jacksonized;
 public class User {
     @SerializedName("id")
     @Expose
-    @Builder.Default
-    private Integer id = 0;
+    private Integer id;
 
     @SerializedName("firstName")
     @Expose
-    @Builder.Default
-    private String firstName = "";
+    private String firstName;
 
     @SerializedName("secondName")
     @Expose
-    @Builder.Default
-    private String secondName = "";
+    private String secondName;
 
     @SerializedName("age")
     @Expose
-    @Builder.Default
-    private Integer age = 0;
+    private Integer age;
 
     @SerializedName("sex")
     @Expose
-    @Builder.Default
-    private String sex = "UNKNOWN";
+    private String sex;
 
     @SerializedName("money")
     @Expose
-    @Builder.Default
-    private Integer money = 0;
+    private Integer money;
 }

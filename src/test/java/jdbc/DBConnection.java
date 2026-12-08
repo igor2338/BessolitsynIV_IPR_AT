@@ -13,7 +13,7 @@ public class DBConnection {
             PASSWORD = cfg.dbPassword(),
             URL = cfg.dbUrl();
 
-    private final ResultSet result = null;
+    private ResultSet result = null;
     private Connection connect = null;
     private Statement statement = null;
 
@@ -26,8 +26,7 @@ public class DBConnection {
             log.info("Connection DB");
             statement = connect.createStatement();
         } catch (SQLException e) {
-            log.error("Содение к БД не установлено");
-            e.printStackTrace();
+            log.error("Соединение к БД не установлено", e);
         }
     }
 
@@ -35,24 +34,38 @@ public class DBConnection {
         try {
             return statement.executeQuery(query);
         } catch (SQLException e) {
-            e.printStackTrace();
+            log.error("Ошибка выполнения запроса: {}", query, e);
+            return null;
         }
-        return null;
     }
 
     public void close() {
-        try {
-            if (connect != null) {
+        if (result != null) {
+            try {
+                result.close();
+            } catch (SQLException e) {
+                log.error("Ошибка при закрытии result", e);
+            }
+            result = null;
+        }
+
+        if (statement != null) {
+            try {
+                statement.close();
+            } catch (SQLException e) {
+                log.error("Ошибка при закрытии statement", e);
+            }
+            statement = null;
+        }
+
+        if (connect != null) {
+            try {
                 log.info("Connection close");
                 connect.close();
+            } catch (SQLException e) {
+                log.error("Ошибка при закрытии connect", e);
             }
-            if (statement != null) {
-                statement.close();
-            }
-            if (result != null) {
-                result.close();
-            }
-        } catch (Exception ignore) {
+            connect = null;
         }
     }
 }

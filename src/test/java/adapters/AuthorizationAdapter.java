@@ -6,12 +6,15 @@ import io.restassured.mapper.ObjectMapperType;
 
 public class AuthorizationAdapter extends BaseAdapter {
     public AuthResponse authorization(Login login) {
-        return spec
+        Login loginRequest = Login.builder()
+                .username(user)
+                .password(password)
+                .build();
+        return getSpec()
                 .body(gson.toJson(login))
                 .when()
-                .post(BASE_URI + "login")
+                .post(BASE_URI + "/login")
                 .then()
-                .log().all()
                 .statusCode(202)
                 .extract()
                 .as(AuthResponse.class, ObjectMapperType.GSON);

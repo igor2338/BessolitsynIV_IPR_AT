@@ -15,16 +15,17 @@ import java.sql.SQLException;
 @Slf4j
 @Owner("Бессолицын Игорь")
 public class UserTest {
+
     long id;
+    UserAdapter userAdapter = new UserAdapter();
 
     @Test(priority = 1,
             description = "Создание нового пользователя с проверкой в БД")
     @Description("Тест создает пользователя с параметрами: имя 'Jo', фамилия 'MO', возраст 20, баланс 20000. "
             + "После создания проверяет данные в таблице person через JDBC.")
     public void createUser() throws SQLException {
-        UserAdapter userAdapter = new UserAdapter();
-        User user = User.builder()
-                .id(24)
+
+        User user = ApiTestFactory.aUser()
                 .age(20)
                 .sex("MALE")
                 .firstName("Jo")
@@ -34,7 +35,7 @@ public class UserTest {
         User rs = userAdapter.createUser(user);
         id = rs.getId();
         Assert.assertEquals(rs.getFirstName(), "Jo");
-        DBConnection connection = new DBConnection();//DB
+        DBConnection connection = new DBConnection();
         connection.connect();
         ResultSet res = connection.select("SELECT COUNT(" + id + ") FROM car WHERE id = " + id);
         Assert.assertTrue(res.next(), "Запись с id " + id + " должна существовать");
@@ -50,21 +51,12 @@ public class UserTest {
         Assert.assertEquals(get.getFirstName(), "Jo");
     }
 
-    @Test(priority = 4,
-            description = "Удаление пользователя")
-    @Description("Проверка удаления пользователя по ID через API.")
-    public void deleteUser() {
-        UserAdapter userAdapter = new UserAdapter();
-        userAdapter.deleteUser(id);
-    }
-
     @Test(priority = 3,
             description = "Обновление данных пользователя")
     @Description("Изменение имени пользователя с 'Jo' на 'Jo Jo' и проверка обновления через API.")
     public void updateUser() {
-        UserAdapter userAdapter = new UserAdapter();
-        User user = User.builder()
-                .id(24)
+
+        User user = ApiTestFactory.aUser()
                 .age(20)
                 .sex("MALE")
                 .firstName("Jo Jo")
@@ -72,5 +64,13 @@ public class UserTest {
                 .money(20000).build();
         User update = userAdapter.updateUser(user, id);
         Assert.assertEquals(update.getFirstName(), "Jo Jo");
+    }
+
+    @Test(priority = 4,
+            description = "Удаление пользователя")
+    @Description("Проверка удаления пользователя по ID через API.")
+    public void deleteUser() {
+        UserAdapter userAdapter = new UserAdapter();
+        userAdapter.deleteUser(id);
     }
 }

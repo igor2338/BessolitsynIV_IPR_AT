@@ -12,26 +12,21 @@ import lombok.extern.jackson.Jacksonized;
 public class Car {
     @SerializedName("engineType")
     @Expose
-    @Builder.Default
-    private String engineType = "GASOLINE";
+    private String engineType;
 
     @SerializedName("id")
     @Expose
-    @Builder.Default
-    private Integer id = 0;
+    private Integer id;
 
     @SerializedName("mark")
     @Expose
-    @Builder.Default
-    private String mark = "";
+    private String mark;
 
     @SerializedName("model")
     @Expose
-    @Builder.Default
-    private String model = "";
+    private String model;
 
     @SerializedName("price")
     @Expose
-    @Builder.Default
-    private Double price = 0.0;
+    private Double price;
 }

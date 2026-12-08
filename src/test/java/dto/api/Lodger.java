@@ -10,33 +10,30 @@ import lombok.extern.jackson.Jacksonized;
 @Data
 @Builder
 public class Lodger {
-    @SerializedName("id")
-    @Expose
-    @Builder.Default
-    private Integer id = 0;
+    @Expose(serialize = false)
+    private final Integer id;
 
     @SerializedName("firstName")
     @Expose
-    @Builder.Default
-    private String firstName = "";
+    private final String firstName;
 
     @SerializedName("secondName")
     @Expose
-    @Builder.Default
-    private String secondName = "";
+    private final String secondName;
 
     @SerializedName("age")
     @Expose
-    @Builder.Default
-    private Integer age = 0;
+    private final Integer age;
 
     @SerializedName("sex")
     @Expose
-    @Builder.Default
-    private String sex = "UNKNOWN";
+    private final String sex;
 
-    @SerializedName("money")
-    @Expose
-    @Builder.Default
-    private Integer money = 0;
+    public Lodger(Integer id, String firstName, String secondName, Integer age, String sex) {
+        this.id = id;
+        this.firstName = firstName != null ? firstName : "Tom";
+        this.secondName = secondName != null ? secondName : "O'Nil";
+        this.age = age != null ? age : 44;
+        this.sex = sex != null ? sex : "MALE";
+    }
 }

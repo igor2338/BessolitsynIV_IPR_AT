@@ -11,15 +11,15 @@ import org.testng.annotations.Test;
 public class CarTest {
 
     long id;
+    private CarAdapter carAdapter = new CarAdapter();
 
     @Test(priority = 1,
             description = "Тест создания нового автомобиля через API")
     @Description("Проверка успешного создания автомобиля с валидными данными: " +
             "марка Toyota, модель Karina, тип двигателя Diesel")
     public void createCar() {
-        CarAdapter carAdapter = new CarAdapter();
-        Car car = Car.builder()
-                .id(23)
+
+        Car car = ApiTestFactory.aCar()
                 .engineType("Diesel")
                 .mark("Toyota")
                 .model("Karina")
@@ -42,9 +42,8 @@ public class CarTest {
             description = "Тест обновления данных автомобиля")
     @Description("Проверка изменения модели автомобиля с 'Karina' на 'Corolla' через API")
     public void updateCar() {
-        CarAdapter carAdapter = new CarAdapter();
-        Car car = Car.builder()
-                .id(23)
+
+        Car car = ApiTestFactory.aCar()
                 .engineType("Diesel")
                 .mark("Toyota")
                 .model("Corolla")
