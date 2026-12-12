@@ -24,6 +24,10 @@ public class BaseTest {
     protected final String user = System.getProperty("user", PropertyReader.getProperty("user"));
     protected final String password = System.getProperty("password", PropertyReader.getProperty("password"));
 
+    protected final String trelloUser = System.getProperty("trelloUser", PropertyReader.getProperty("trelloUser"));
+    protected final String trelloPassword = System.getProperty("trelloPassword", PropertyReader.getProperty("trelloPassword"));
+
+
     protected HomePage homePage;
     protected LoginPage loginPage;
 
@@ -47,7 +51,6 @@ public class BaseTest {
             options.addArguments("--disable-notifications");
             options.addArguments("--disable-popup-blocking");
             options.addArguments("--disable-infobars");
-            //options.addArguments("--start-maximized");
             options.addArguments("--headless");
             Configuration.browserCapabilities = options;
             Configuration.browser = "chrome";

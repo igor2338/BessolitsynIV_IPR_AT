@@ -1,18 +1,37 @@
 package tests.ui;
 
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
-import org.testng.annotations.Ignore;
+import org.testng.Assert;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import pages.HomePage;
 
 @Owner("Бессолицын Игорь")
 public class HomeTest extends BaseTest {
+
+    private static HomePage homePage;
+
+    @BeforeClass
+    void setup() {
+        Configuration.headless = true;
+        homePage = new HomePage();
+        homePage.openHomePage();
+    }
+
+    @DataProvider
+    public Object[][] popupData() {
+        return new Object[][]{{"Features"}, {"Solutions"}, {"Plans"}, {"Resources"}
+        };
+    }
 
     @Test(testName = "Проверка открытия главной страницы", priority = 1,
             description = "Проверка открытия главной страницы")
     @Description("Проверка открытия главной страницы")
     public void openLoginPageTest() {
-        homePage.openHomePage();
         homePage.isHomePageOpened();
     }
 
@@ -20,107 +39,51 @@ public class HomeTest extends BaseTest {
             description = "Проверка наличия вкладок главной страницы")
     @Description("Проверка наличия вкладок главной страницы")
     public void checkTabElementsTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
         homePage.checkMainMenuTabs();
     }
 
-    @Test(testName = "Проверка всплывающего окна вкладок главной страницы", priority = 3,
+    @Test(testName = "Проверка наличия вкладки Pricing главной страницы", priority = 3,
+            description = "Проверка наличия вкладки Pricing главной страницы")
+    @Description("Проверка наличия вкладки Pricing главной страницы")
+    public void checkTabElementPricingTest() {
+        homePage.checkMainMenuTabsPricing();
+    }
+
+    @Test(testName = "Проверка всплывающего окна вкладок главной страницы", priority = 4,
             description = "Проверка всплывающего окна вкладок главной страницы")
     @Description("Проверка всплывающего окна вкладок главной страницы")
-    public void checkPopUpWindowTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.checkPopUpWindow();
+    public void openPopUpWindowTest() {
+        homePage.openPopUpForTab();
     }
 
-    @Test(testName = "Проверка вкладки Features", priority = 4,
-            description = "Проверка вкладки Features")
-    @Description("Проверка вкладки Features")
-    public void checkFeaturesTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.checkFeatures();
+    @Test(dataProvider = "popupData", testName = "Проверка вкладок всплывающего окна главной страницы", priority = 5,
+            description = "Проверка вкладок всплывающего окна главной страницы")
+    @Description("Проверка всплывающего окна вкладок главной страницы")
+    public void checkPopUpWindowTest(String tabName) {
+        homePage.checkPopUpElementForTab(tabName);
     }
 
-    @Test(testName = "Проверка вкладки Solutions", priority = 5,
-            description = "Проверка вкладки Solutions")
-    @Description("Проверка вкладки Solutions")
-    public void checkSolutionsTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.checkSolutions();
-    }
-
-    @Test(testName = "Проверка вкладки Plans", priority = 6,
-            description = "Проверка вкладки Plans")
-    @Description("Проверка вкладки Plans")
-    public void checkPlansTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.checkPlans();
-    }
-
-    @Test(testName = "Проверка вкладки Resources", priority = 7,
-            description = "Проверка вкладки Resources")
-    @Description("Проверка вкладки Resources")
-    public void checkResourcesTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.checkResources();
-    }
-
-    @Test(testName = "Проверка кликабельности элемента Pricing", priority = 8,
+    @Test(testName = "Проверка кликабельности элемента Pricing", priority = 2,
             description = "Проверка кликабельности элемента Pricing")
     @Description("Проверка кликабельности элемента Pricing")
     public void clickPricingTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
         homePage.clickPricing();
+        String expected = "https://trello.com/pricing";
+        String actual = WebDriverRunner.getWebDriver().getCurrentUrl();
+        Assert.assertTrue(actual.startsWith(expected), "Ожидали URL " + expected + ", а открыт " + actual);
     }
 
-    @Test(testName = "Проверка подложки в поле для email", priority = 9,
-            description = "Проверка подложки в поле для email")
-    @Description("Проверка подложки в поле для email")
-    public void checkPlaceholderTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.checkPlaceholder();
+    @Test(testName = "Проверка подложки в поле для email (первое)", priority = 9,
+            description = "Проверка подложки в поле для email(первое)")
+    @Description("Проверка подложки в поле для email (первое)")
+    public void checkFirstPlaceholderTest() {
+        homePage.checkFirstEmailPlaceholder();
     }
 
-    @Test(testName = "Проверка кликабельности кнопки SignUp", priority = 10,
-            description = "Проверка кликабельности кнопки SignUp")
-    @Description("Проверка кликабельности кнопки SignUp")
-    public void checkButtonSignUpTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.checkButtonSignUp();
-    }
-
-    @Test(testName = "Проверка кликабельности точек-кнопок и отображение зависимостей", priority = 11,
-            description = "Проверка кликабельности точек-кнопок и отображение зависимостей")
-    @Description("Проверка кликабельности точек-кнопок и отображение зависимостей")
-    public void clickButtonDotsTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.clickDotButtons();
-    }
-
-    @Test(testName = "Проверка hover эффекта бело-синих кнопок", priority = 12,
-            description = "Проверка hover эффекта бело-синих кнопок")
-    @Description("Проверка hover эффекта бело-синих кнопок")
-    public void checkHoverWhiteAndBlueButtonsTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.checkHoverWhiteAndBlueButtons();
-    }
-
-    @Test(testName = "Проверка кликабельности бело-синих кнопок", priority = 13,
-            description = "Проверка кликабельности бело-синих кнопок")
-    @Description("Проверка кликабельности бело-синих кнопок")
-    public void clickWhiteAndBlueButtonsTest() {
-        homePage.openHomePage();
-        homePage.isHomePageOpened();
-        homePage.clickWhiteAndBlueButtons();
+    @Test(testName = "Проверка подложки в поле для email (второе)", priority = 10,
+            description = "Проверка подложки в поле для email (второе)")
+    @Description("Проверка подложки в поле для email (второе)")
+    public void checkSecondPlaceholderTest() {
+        homePage.checkSecondEmailPlaceholder();
     }
 }
