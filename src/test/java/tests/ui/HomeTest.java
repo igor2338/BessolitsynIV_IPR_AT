@@ -1,10 +1,9 @@
 package tests.ui;
 
 import com.codeborne.selenide.Configuration;
-import com.codeborne.selenide.WebDriverRunner;
+import expectations.HomeExpectations;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
-import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -63,24 +62,21 @@ public class HomeTest extends BaseTest {
         homePage.checkPopUpElementForTab(tabName);
     }
 
-    @Test(testName = "Проверка кликабельности элемента Pricing", priority = 2,
+    @Test(testName = "Проверка кликабельности элемента Pricing", priority = 6,
             description = "Проверка кликабельности элемента Pricing")
     @Description("Проверка кликабельности элемента Pricing")
     public void clickPricingTest() {
-        homePage.clickPricing();
-        String expected = "https://trello.com/pricing";
-        String actual = WebDriverRunner.getWebDriver().getCurrentUrl();
-        Assert.assertTrue(actual.startsWith(expected), "Ожидали URL " + expected + ", а открыт " + actual);
+        new HomeExpectations().clickPricing().pricingPageOpened();
     }
 
-    @Test(testName = "Проверка подложки в поле для email (первое)", priority = 9,
+    @Test(testName = "Проверка подложки в поле для email (первое)", priority = 7,
             description = "Проверка подложки в поле для email(первое)")
     @Description("Проверка подложки в поле для email (первое)")
     public void checkFirstPlaceholderTest() {
         homePage.checkFirstEmailPlaceholder();
     }
 
-    @Test(testName = "Проверка подложки в поле для email (второе)", priority = 10,
+    @Test(testName = "Проверка подложки в поле для email (второе)", priority = 8,
             description = "Проверка подложки в поле для email (второе)")
     @Description("Проверка подложки в поле для email (второе)")
     public void checkSecondPlaceholderTest() {

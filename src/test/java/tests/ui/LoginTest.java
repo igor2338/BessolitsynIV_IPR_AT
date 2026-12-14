@@ -95,7 +95,6 @@ public class LoginTest extends BaseTest {
         loginPage.checkAuthorizationButton(BUTTON_SLACK, "Slack");
     }
 
-
     @Test(testName = "Проверка функции Forgot Password", priority = 10,
             description = "Проверка функции Forgot Password")
     @Description("Проверка функции Forgot Password")
