@@ -24,6 +24,12 @@ public class LoginExpectations {
     private static final String FORGOT_PASS_CHECK_ELEMENT = "#reset-password-email-submit";
     private static final String AUTHORIZATION_CHECK_TWO_FACTOR = "div[data-testid='otp-input-index-0-container']";
 
+    private static final String PASSKEY_BUTTON_SELECTOR = "//span[text()='Passkey']";
+    private static final String GOOGLE_BUTTON_SELECTOR = "//span[text()='Google']";
+    private static final String MICROSOFT_BUTTON_SELECTOR = "//span[text()='Microsoft']";
+    private static final String APPLE_BUTTON_SELECTOR = "//span[text()='Apple']";
+    private static final String SLACK_BUTTON_SELECTOR = "//span[text()='Slack']";
+
     public LoginExpectations loginToContinueElementVisible() {
         log.info("Check Login to continue element");
         $(ELEMENT_LOG_IN_MESSAGE).shouldBe(exist, Duration.ofSeconds(8));
@@ -57,6 +63,36 @@ public class LoginExpectations {
     public LoginExpectations rememberCheckboxNotChecked() {
         log.info("Check checkbox");
         $x(ELEMENT_CHECKBOX_REMEMBER).shouldNotBe(checked);
+        return this;
+    }
+
+    public LoginExpectations passkeyButtonVisible() {
+        log.info("Check authorization button Passkey");
+        $x(PASSKEY_BUTTON_SELECTOR).shouldBe(visible);
+        return this;
+    }
+
+    public LoginExpectations googleButtonVisible() {
+        log.info("Check authorization button Google");
+        $x(GOOGLE_BUTTON_SELECTOR).shouldBe(visible);
+        return this;
+    }
+
+    public LoginExpectations microsoftButtonVisible() {
+        log.info("Check authorization button Microsoft");
+        $x(MICROSOFT_BUTTON_SELECTOR).shouldBe(visible);
+        return this;
+    }
+
+    public LoginExpectations appleButtonVisible() {
+        log.info("Check authorization button Apple");
+        $x(APPLE_BUTTON_SELECTOR).shouldBe(visible);
+        return this;
+    }
+
+    public LoginExpectations slackButtonVisible() {
+        log.info("Check authorization button Slack");
+        $x(SLACK_BUTTON_SELECTOR).shouldBe(visible);
         return this;
     }
 

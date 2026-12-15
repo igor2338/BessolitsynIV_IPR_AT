@@ -27,56 +27,56 @@ public class HomeTest extends BaseTest {
         };
     }
 
-    @Test(testName = "Проверка открытия главной страницы", priority = 1,
+    @Test(testName = "Проверка открытия главной страницы",
             description = "Проверка открытия главной страницы")
     @Description("Проверка открытия главной страницы")
     public void openLoginPageTest() {
         homePage.isHomePageOpened();
     }
 
-    @Test(testName = "Проверка наличия вкладок главной страницы", priority = 2,
+    @Test(testName = "Проверка наличия вкладок главной страницы",
             description = "Проверка наличия вкладок главной страницы")
     @Description("Проверка наличия вкладок главной страницы")
     public void checkTabElementsTest() {
         homePage.checkMainMenuTabs();
     }
 
-    @Test(testName = "Проверка наличия вкладки Pricing главной страницы", priority = 3,
+    @Test(testName = "Проверка наличия вкладки Pricing главной страницы",
             description = "Проверка наличия вкладки Pricing главной страницы")
     @Description("Проверка наличия вкладки Pricing главной страницы")
     public void checkTabElementPricingTest() {
         homePage.checkMainMenuTabsPricing();
     }
 
-    @Test(testName = "Проверка всплывающего окна вкладок главной страницы", priority = 4,
+    @Test(testName = "Проверка всплывающего окна вкладок главной страницы",
             description = "Проверка всплывающего окна вкладок главной страницы")
     @Description("Проверка всплывающего окна вкладок главной страницы")
     public void openPopUpWindowTest() {
         homePage.openPopUpForTab();
     }
 
-    @Test(dataProvider = "popupData", testName = "Проверка вкладок всплывающего окна главной страницы", priority = 5,
+    @Test(dataProvider = "popupData", testName = "Проверка вкладок всплывающего окна главной страницы",
             description = "Проверка вкладок всплывающего окна главной страницы")
     @Description("Проверка всплывающего окна вкладок главной страницы")
     public void checkPopUpWindowTest(String tabName) {
         homePage.checkPopUpElementForTab(tabName);
     }
 
-    @Test(testName = "Проверка кликабельности элемента Pricing", priority = 6,
+    @Test(testName = "Проверка кликабельности элемента Pricing",
             description = "Проверка кликабельности элемента Pricing")
     @Description("Проверка кликабельности элемента Pricing")
     public void clickPricingTest() {
         new HomeExpectations().clickPricing().pricingPageOpened();
     }
 
-    @Test(testName = "Проверка подложки в поле для email (первое)", priority = 7,
+    @Test(testName = "Проверка подложки в поле для email (первое)",
             description = "Проверка подложки в поле для email(первое)")
     @Description("Проверка подложки в поле для email (первое)")
     public void checkFirstPlaceholderTest() {
         homePage.checkFirstEmailPlaceholder();
     }
 
-    @Test(testName = "Проверка подложки в поле для email (второе)", priority = 8,
+    @Test(testName = "Проверка подложки в поле для email (второе)",
             description = "Проверка подложки в поле для email (второе)")
     @Description("Проверка подложки в поле для email (второе)")
     public void checkSecondPlaceholderTest() {

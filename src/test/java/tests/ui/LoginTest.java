@@ -1,13 +1,12 @@
 package tests.ui;
 
 import com.codeborne.selenide.Configuration;
+import expectations.LoginExpectations;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 import pages.HomePage;
-
-import static pages.LoginPage.*;
 
 @Owner("Бессолицын Игорь")
 public class LoginTest extends BaseTest {
@@ -21,7 +20,7 @@ public class LoginTest extends BaseTest {
         homePage.openHomePage();
     }
 
-    @Test(testName = "Проверка открытия страницы авторизации", priority = 1,
+    @Test(testName = "Проверка открытия страницы авторизации",
             description = "Проверка открытия страницы авторизации")
     @Description("Проверка открытия страницы авторизации")
     public void openLoginPageTest() {
@@ -29,7 +28,7 @@ public class LoginTest extends BaseTest {
         loginPage.checkLoginToContinueElement();
     }
 
-    @Test(testName = "Проверка сообщения пустого email", priority = 2,
+    @Test(testName = "Проверка сообщения пустого email",
             description = "Проверка сообщения пустого email")
     @Description("Проверка сообщения пустого email")
     public void checkEmailEmptyTest() {
@@ -38,7 +37,7 @@ public class LoginTest extends BaseTest {
         loginPage.checkMessageEmailEmpty();
     }
 
-    @Test(testName = "Проверка сообщения некорректного email", priority = 3,
+    @Test(testName = "Проверка сообщения некорректного email",
             description = "Проверка сообщения некорректного email")
     @Description("Проверка сообщения некорректного email")
     public void checkEmailIncorrectTest() {
@@ -47,7 +46,7 @@ public class LoginTest extends BaseTest {
         loginPage.checkMessageEmailIncorrect();
     }
 
-    @Test(testName = "Проверка чекбокса Запомнить меня", priority = 4,
+    @Test(testName = "Проверка чекбокса Запомнить меня",
             description = "Проверка чекбокса Запомнить меня")
     @Description("Проверка чекбокса Запомнить меня")
     public void checkCheckboxTest() {
@@ -55,47 +54,47 @@ public class LoginTest extends BaseTest {
         loginPage.checkCheckbox();
     }
 
-    @Test(testName = "Проверка наличия кнопки авторизации Passkey", priority = 5,
+    @Test(testName = "Проверка наличия кнопки авторизации Passkey",
             description = "Проверка наличия кнопки авторизации Passkey")
     @Description("Проверка наличия кнопки авторизации Passkey")
     public void checkPasskeyButtonTest() {
         openLoginForm();
-        loginPage.checkAuthorizationButton(BUTTON_PASSKEY, "Passkey");
+        new LoginExpectations().passkeyButtonVisible();
     }
 
-    @Test(testName = "Проверка наличия кнопки авторизации Google", priority = 6,
+    @Test(testName = "Проверка наличия кнопки авторизации Google",
             description = "Проверка наличия кнопки авторизации Google")
     @Description("Проверка наличия кнопки авторизации Google")
     public void checkGoogleButtonTest() {
         openLoginForm();
-        loginPage.checkAuthorizationButton(BUTTON_GOOGLE, "Google");
+        new LoginExpectations().googleButtonVisible();
     }
 
-    @Test(testName = "Проверка наличия кнопки авторизации Microsoft", priority = 7,
+    @Test(testName = "Проверка наличия кнопки авторизации Microsoft",
             description = "Проверка наличия кнопки авторизации Microsoft")
     @Description("Проверка наличия кнопки авторизации Microsoft")
     public void checkMicrosoftButtonTest() {
         openLoginForm();
-        loginPage.checkAuthorizationButton(BUTTON_MS, "Microsoft");
+        new LoginExpectations().microsoftButtonVisible();
     }
 
-    @Test(testName = "Проверка наличия кнопки авторизации Apple", priority = 8,
+    @Test(testName = "Проверка наличия кнопки авторизации Apple",
             description = "Проверка наличия кнопки авторизации Apple")
     @Description("Проверка наличия кнопки авторизации Apple")
     public void checkAppleButtonTest() {
         openLoginForm();
-        loginPage.checkAuthorizationButton(BUTTON_APPLE, "Apple");
+        new LoginExpectations().appleButtonVisible();
     }
 
-    @Test(testName = "Проверка наличия кнопки авторизации Slack", priority = 9,
+    @Test(testName = "Проверка наличия кнопки авторизации Slack",
             description = "Проверка наличия кнопки авторизации Slack")
     @Description("Проверка наличия кнопки авторизации Slack")
     public void checkSlackButtonTest() {
         openLoginForm();
-        loginPage.checkAuthorizationButton(BUTTON_SLACK, "Slack");
+        new LoginExpectations().slackButtonVisible();
     }
 
-    @Test(testName = "Проверка функции Forgot Password", priority = 10,
+    @Test(testName = "Проверка функции Forgot Password",
             description = "Проверка функции Forgot Password")
     @Description("Проверка функции Forgot Password")
     public void checkForgotPassTest() {
@@ -104,7 +103,7 @@ public class LoginTest extends BaseTest {
         loginPage.checkMessageForgotPass();
     }
 
-    @Test(testName = "Проверка авторизации, позитивный сценарий", priority = 11,
+    @Test(testName = "Проверка авторизации, позитивный сценарий",
             description = "Проверка авторизации, позитивный сценарий")
     @Description("Проверка авторизации, позитивный сценарий")
     public void checkAuthorizationPositiveTest() {

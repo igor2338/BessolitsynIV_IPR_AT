@@ -4,17 +4,8 @@ import expectations.LoginExpectations;
 import io.qameta.allure.Step;
 import lombok.extern.log4j.Log4j2;
 
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.$x;
-
 @Log4j2
 public class LoginPage {
-
-    public static final String BUTTON_PASSKEY = "//span[text()='Passkey']";
-    public static final String BUTTON_GOOGLE = "//span[text()='Google']";
-    public static final String BUTTON_MS = "//span[text()='Microsoft']";
-    public static final String BUTTON_APPLE = "//span[text()='Apple']";
-    public static final String BUTTON_SLACK = "//span[text()='Slack']";
 
     @Step("Проверка отображения элемента 'Войдите, чтобы продолжить'")
     public void checkLoginToContinueElement() {
@@ -44,12 +35,6 @@ public class LoginPage {
     @Step("Проверка отображения чекбокса 'Запонить меня'")
     public void checkCheckbox() {
         new LoginExpectations().rememberCheckboxNotChecked();
-    }
-
-    @Step("Проверка отображения кнопки авторизации")
-    public void checkAuthorizationButton(String selector, String name) {
-        log.info("Check authorization button {}", name);
-        $x(selector).shouldBe(visible);
     }
 
     @Step("Проверка функции Forgot Password")

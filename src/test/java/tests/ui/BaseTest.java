@@ -48,16 +48,14 @@ public class BaseTest {
             chromePrefs.put("credentials_enable_service", false);
             chromePrefs.put("profile.password_manager_enabled", false);
             options.setExperimentalOption("prefs", chromePrefs);
-            options.addArguments("--disable-notifications");
-            options.addArguments("--disable-popup-blocking");
-            options.addArguments("--disable-infobars");
-            options.addArguments("--headless");
+            options.addArguments("--start-maximized");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--lang=en");
             Configuration.browserCapabilities = options;
             Configuration.browser = "chrome";
         } else if (browser.equalsIgnoreCase("firefox")) {
             FirefoxOptions options = new FirefoxOptions();
             options.addArguments("--start-maximized");
-            options.addArguments("--headless");
             Configuration.browserCapabilities = options;
             Configuration.browser = "firefox";
         }
