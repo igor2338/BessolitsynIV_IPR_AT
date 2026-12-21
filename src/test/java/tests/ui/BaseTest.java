@@ -8,8 +8,6 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
-import pages.HomePage;
-import pages.LoginPage;
 import utils.AllureUtils;
 import utils.PropertyReader;
 
@@ -26,10 +24,6 @@ public class BaseTest {
 
     protected final String trelloUser = System.getProperty("trelloUser", PropertyReader.getProperty("trelloUser"));
     protected final String trelloPassword = System.getProperty("trelloPassword", PropertyReader.getProperty("trelloPassword"));
-
-
-    protected HomePage homePage;
-    protected LoginPage loginPage;
 
     @Parameters({"browser"})
     @BeforeMethod
@@ -60,15 +54,9 @@ public class BaseTest {
             Configuration.browser = "firefox";
         }
 
-        initializePages();
         setupAllure();
 
         open("https://trello.com/");
-    }
-
-    private void initializePages() {
-        homePage = new HomePage();
-        loginPage = new LoginPage();
     }
 
     private void setupAllure() {

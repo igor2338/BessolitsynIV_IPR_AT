@@ -1,69 +1,179 @@
 package pages;
 
-import expectations.LoginExpectations;
-import io.qameta.allure.Step;
-import lombok.extern.log4j.Log4j2;
+import locators.iu.LoginLocators;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
-@Log4j2
+import java.time.Duration;
+
 public class LoginPage {
 
-    @Step("Проверка отображения элемента 'Войдите, чтобы продолжить'")
-    public void checkLoginToContinueElement() {
-        new LoginExpectations().loginToContinueElementVisible();
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(8));
+        PageFactory.initElements(driver, this);
     }
 
-    @Step("Проверка пустой email, ввод")
-    public void checkEmailEmptyEnter() {
-        new LoginExpectations().enterEmptyEmail();
+
+    public boolean isLogInMessageVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.elementLogInMessage())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 
-    @Step("Проверка отображения ошибки при пустом email")
-    public void checkMessageEmailEmpty() {
-        new LoginExpectations().emailEmptyMessageVisible();
+    public boolean isPlaceholderMailVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.elementPlaceholderMail())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 
-    @Step("Проверка некоректного email, ввод")
-    public void checkEmailIncorrectEnter() {
-        new LoginExpectations().enterIncorrectEmail();
+    public void clearFieldPlaceholderMail() {
+        //log.info("Clear field: {}", locator);
+        driver.findElement(LoginLocators.elementPlaceholderMail()).clear();
     }
 
-    @Step("Проверка отображения ошибки некоректного email")
-    public void checkMessageEmailIncorrect() {
-        new LoginExpectations().incorrectEmailMessageVisible();
+    public void typeIntoPlaceholderMail(String text) {
+        //log.info("Enter value: {}", text);
+        driver.findElement(LoginLocators.elementPlaceholderMail()).sendKeys(text);
     }
 
-    @Step("Проверка отображения чекбокса 'Запонить меня'")
-    public void checkCheckbox() {
-        new LoginExpectations().rememberCheckboxNotChecked();
+    public boolean isButtonContinueLogInVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.buttonContinueLogIn())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 
-    @Step("Проверка функции Forgot Password")
-    public void checkForgotPass() {
-        new LoginExpectations().resetPasswordButtonVisible().clickResetPassword();
+    public void clickContinueButtonLogIn() {
+        driver.findElement(LoginLocators.buttonContinueLogIn()).click();
     }
 
-    @Step("Проверка функции Forgot Password")
-    public void checkMessageForgotPass() {
-        new LoginExpectations().forgotPasswordMessageVisible();
+    public boolean isErrorMessageEmptyEmailVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.errorMessageEmptyEmail())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 
-    @Step("Проверка авторизции позитивный сценарий. Ввод логина")
-    public void enterLoginPositive(String trelloUser) {
-        new LoginExpectations().enterEmail(trelloUser);
+    public boolean isErrorMessageIncorrectEmailVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.errorMessageIncorrectEmail())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 
-    @Step("Проверка авторизции позитивный сценарий. Клик по кнопке Продолжить / Log In")
-    public void clickContinueButton() {
-        new LoginExpectations().clickContinueLogIn();
+    public boolean isPasskeyButtonSelectorVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.passkeyButtonSelector())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 
-    @Step("Проверка авторизции позитивный сценарий. Ввод пароля")
-    public void enterPassPositive(String trelloPassword) {
-        new LoginExpectations().enterPassword(trelloPassword);
+    public boolean isGoogleButtonSelectorVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.googleButtonSelector())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 
-    @Step("Проверка авторизции позитивный сценарий. Сообщение two-factor")
-    public void checkTwoFactorMessage() {
-        new LoginExpectations().twoFactorMessageVisible();
+    public boolean isMicrosoftButtonSelectorVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.microsoftButtonSelector())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public boolean isAppleButtonSelectorVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.appleButtonSelector())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public boolean isSlackButtonSelectorVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.slackButtonSelector())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public boolean isResetPassVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.elementResetPass())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public void clickResetPass() {
+        driver.findElement(LoginLocators.elementResetPass()).click();
+    }
+
+    public boolean isForgotPassVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.forgotPassCheckElement())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public boolean isPlaceholderPassVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.elementPlaceholderPass())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public void clearFieldPlaceholderPass() {
+        //log.info("Clear field: {}", locator);
+        driver.findElement(LoginLocators.elementPlaceholderPass()).clear();
+    }
+
+    public void typeIntoPlaceholderPass(String text) {
+        //log.info("Enter value: {}", text);
+        driver.findElement(LoginLocators.elementPlaceholderPass()).sendKeys(text);
+    }
+
+    public boolean isTwoFactorVisible() {
+        try {
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.authorizationCheckTwoFactor())).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    public boolean isNotCheckedElementCheckboxRemember() {
+        return !isChecked();
+    }
+
+    public void clickElementCheckboxRemember() {
+        driver.findElement(LoginLocators.elementCheckboxRemember()).click();
+    }
+
+    public boolean isChecked() {
+        try {
+            return driver.findElement(LoginLocators.elementCheckboxRemember()).isSelected();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
     }
 }
