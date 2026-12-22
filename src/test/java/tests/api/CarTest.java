@@ -5,58 +5,85 @@ import dto.api.Car;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 @Owner("Бессолицын Игорь")
 public class CarTest {
 
-    long id;
-    private CarAdapter carAdapter = new CarAdapter();
+    private CarAdapter carAdapter;
+    private long createdId;
 
-    @Test(priority = 1,
-            description = "Тест создания нового автомобиля через API")
-    @Description("Проверка успешного создания автомобиля с валидными данными: " +
-            "марка Toyota, модель Karina, тип двигателя Diesel")
+    @BeforeMethod
+    public void setUp() {
+        carAdapter = new CarAdapter();
+    }
+
+    @Test(description = "Тест создания нового автомобиля через API")
+    @Description("Проверка успешного создания автомобиля с валидными данными")
     public void createCar() {
-
         Car car = ApiTestFactory.aCar()
                 .engineType("Diesel")
                 .mark("Toyota")
                 .model("Karina")
                 .build();
         Car rs = carAdapter.createCar(car);
-        id = rs.getId();
+        createdId = rs.getId();
         Assert.assertEquals(rs.getModel(), "Karina");
     }
 
-    @Test(priority = 2,
-            description = "Тест получения данных об автомобиле")
+    @Test(description = "Тест получения данных об автомобиле")
     @Description("Проверка корректности получения данных созданного автомобиля по его ID")
     public void getCar() {
-        CarAdapter carAdapter = new CarAdapter();
+        Car car = ApiTestFactory.aCar()
+                .engineType("Diesel")
+                .mark("Toyota")
+                .model("Karina")
+                .build();
+        long id = carAdapter.createCar(car).getId();
+
         Car get = carAdapter.getCar(id);
         Assert.assertEquals(get.getModel(), "Karina");
     }
 
-    @Test(priority = 3,
-            description = "Тест обновления данных автомобиля")
+    @Test(description = "Тест обновления данных автомобиля")
     @Description("Проверка изменения модели автомобиля с 'Karina' на 'Corolla' через API")
     public void updateCar() {
-
         Car car = ApiTestFactory.aCar()
+                .engineType("Diesel")
+                .mark("Toyota")
+                .model("Karina")
+                .build();
+        long id = carAdapter.createCar(car).getId();
+
+        Car updated = ApiTestFactory.aCar()
                 .engineType("Diesel")
                 .mark("Toyota")
                 .model("Corolla")
                 .build();
-        Car update = carAdapter.updateCar(car, id);
-        Assert.assertEquals(update.getModel(), "Corolla");
+        Car result = carAdapter.updateCar(updated, id);
+        Assert.assertEquals(result.getModel(), "Corolla");
     }
 
-    @Test(priority = 4,
-            description = "Тест удаления автомобиля")
+    @Test(description = "Тест удаления автомобиля")
     @Description("Проверка успешного удаления автомобиля из системы по его ID")
     public void deleteCar() {
-        CarAdapter carAdapter = new CarAdapter();
+        Car car = ApiTestFactory.aCar()
+                .engineType("Diesel")
+                .mark("Toyota")
+                .model("Karina")
+                .build();
+        long id = carAdapter.createCar(car).getId();
+
         carAdapter.deleteCar(id);
+    }
+
+    @AfterMethod
+    public void tearDown() {
+        if (createdId != 0) {
+            carAdapter.deleteCar(createdId);
+            createdId = 0;
+        }
     }
 }

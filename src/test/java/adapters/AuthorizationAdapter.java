@@ -11,7 +11,7 @@ public class AuthorizationAdapter extends BaseAdapter {
                 .password(password)
                 .build();
         return getSpec()
-                .body(gson.toJson(login))
+                .body(login)
                 .when()
                 .post(BASE_URI + "/login")
                 .then()

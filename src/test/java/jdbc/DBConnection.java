@@ -7,7 +7,7 @@ import java.sql.*;
 import java.util.Properties;
 
 @Slf4j
-public class DBConnection {
+public class DBConnection implements AutoCloseable {
     private static final DbConfig cfg = ConfigFactory.create(DbConfig.class);
     private static final String USER = cfg.dbUser(),
             PASSWORD = cfg.dbPassword(),

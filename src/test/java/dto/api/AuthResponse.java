@@ -7,8 +7,13 @@ import lombok.Data;
 @Data
 @Builder
 public class AuthResponse {
-
     @SerializedName("access_token")
     private String accessToken;
 
+    @SerializedName("expires_in")
+    private long expiresIn;
+
+    public String getAccessToken() {
+        return accessToken;
+    }
 }

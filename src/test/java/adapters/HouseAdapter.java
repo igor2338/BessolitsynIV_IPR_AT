@@ -6,22 +6,12 @@ import io.restassured.mapper.ObjectMapperType;
 
 public class HouseAdapter extends BaseAdapter {
 
-    private static String token;
-
-    private String token() {
-        if (token == null) {
-            token = getToken();
-        }
-        return token;
-    }
-
     @Step("Отправка post запроса для создания дома: {house}")
     public House createHouse(House house) {
-        getToken();
         return getSpec()
                 .log().all()
-                .header("Authorization", "Bearer " + token())
-                .body(gson.toJson(house))
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
+                .body(house)
                 .when()
                 .post(BASE_URI + ApiEndpoints.HOUSES)
                 .then()
@@ -33,10 +23,9 @@ public class HouseAdapter extends BaseAdapter {
 
     @Step("Отправка get запроса для получения данных о доме по id: {id}")
     public House getHouse(long id) {
-        getToken();
         return getSpec()
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .get(BASE_URI + ApiEndpoints.HOUSES + id)
                 .then()
                 .log().all()
@@ -47,11 +36,10 @@ public class HouseAdapter extends BaseAdapter {
 
     @Step("Отправка put запроса для обновления данных дома по id: {id}")
     public House updateHouse(House house, long id) {
-        getToken();
         return getSpec()
-                .body(gson.toJson(house))
+                .body(house)
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .put(BASE_URI + ApiEndpoints.HOUSES + id)
                 .then()
                 .log().all()
@@ -62,10 +50,9 @@ public class HouseAdapter extends BaseAdapter {
 
     @Step("Отправка delete запроса для удаления дома по id: {id}")
     public House deleteHouse(long id) {
-        getToken();
         return getSpec()
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .delete(BASE_URI + ApiEndpoints.HOUSES + id)
                 .then()
                 .log().all()
@@ -73,5 +60,4 @@ public class HouseAdapter extends BaseAdapter {
                 .extract()
                 .as(House.class, ObjectMapperType.GSON);
     }
-
 }

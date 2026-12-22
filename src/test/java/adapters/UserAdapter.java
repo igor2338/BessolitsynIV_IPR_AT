@@ -6,22 +6,12 @@ import io.restassured.mapper.ObjectMapperType;
 
 public class UserAdapter extends BaseAdapter {
 
-    private static String token;
-
-    private String token() {
-        if (token == null) {
-            token = getToken();
-        }
-        return token;
-    }
-
     @Step("Отправка post запроса для создания пользователя: {user}")
     public User createUser(User user) {
-        //getToken();
         return getSpec()
                 .log().all()
-                .body(gson.toJson(user))
-                .header("Authorization", "Bearer " + token())
+                .body(user)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .when()
                 .post(BASE_URI + ApiEndpoints.USERS)
                 .then()
@@ -33,10 +23,9 @@ public class UserAdapter extends BaseAdapter {
 
     @Step("Отправка get запроса для получения данных пользователя по id: {id}")
     public User getUser(long id) {
-        //getToken();
         return getSpec()
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .get(BASE_URI + ApiEndpoints.USERS + id)
                 .then()
                 .log().all()
@@ -47,11 +36,10 @@ public class UserAdapter extends BaseAdapter {
 
     @Step("Отправка put запроса для обновления данных пользователя по id: {id}")
     public User updateUser(User user, long id) {
-        getToken();
         return getSpec()
-                .body(gson.toJson(user))
+                .body(user)
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .put(BASE_URI + ApiEndpoints.USERS + id)
                 .then()
                 .log().all()
@@ -62,10 +50,9 @@ public class UserAdapter extends BaseAdapter {
 
     @Step("Отправка delete запроса для удаления пользователя по id: {id}")
     public User deleteUser(long id) {
-        getToken();
         return getSpec()
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .delete(BASE_URI + ApiEndpoints.USERS + id)
                 .then()
                 .log().all()
@@ -73,5 +60,4 @@ public class UserAdapter extends BaseAdapter {
                 .extract()
                 .as(User.class, ObjectMapperType.GSON);
     }
-
 }

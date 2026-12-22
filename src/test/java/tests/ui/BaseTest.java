@@ -19,8 +19,6 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 @Listeners(TestListener.class)
 public class BaseTest {
-    protected final String user = System.getProperty("user", PropertyReader.getProperty("user"));
-    protected final String password = System.getProperty("password", PropertyReader.getProperty("password"));
 
     protected final String trelloUser = System.getProperty("trelloUser", PropertyReader.getProperty("trelloUser"));
     protected final String trelloPassword = System.getProperty("trelloPassword", PropertyReader.getProperty("trelloPassword"));

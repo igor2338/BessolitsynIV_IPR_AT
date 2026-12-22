@@ -6,21 +6,11 @@ import io.restassured.mapper.ObjectMapperType;
 
 public class CarAdapter extends BaseAdapter {
 
-    private static String token;
-
-    private String token() {
-        if (token == null) {
-            token = getToken();
-        }
-        return token;
-    }
-
     public Car createCar(Car car) {
-        //getToken();
         return getSpec()
                 .log().all()
-                .body(gson.toJson(car))
-                .header("Authorization", "Bearer " + token())
+                .body(car)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .when()
                 .post(BASE_URI + ApiEndpoints.CARS)
                 .then()
@@ -32,10 +22,9 @@ public class CarAdapter extends BaseAdapter {
 
     @Step("Отправка get запроса для получения данных об автомобиля по id: {id}")
     public Car getCar(long id) {
-        getToken();
         return getSpec()
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .get(BASE_URI + ApiEndpoints.CARS + id)
                 .then()
                 .log().all()
@@ -46,11 +35,10 @@ public class CarAdapter extends BaseAdapter {
 
     @Step("Отправка put запроса для обновления данных автомобиля по id: {id}")
     public Car updateCar(Car car, long id) {
-        getToken();
         return getSpec()
-                .body(gson.toJson(car))
+                .body(car)
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .put(BASE_URI + ApiEndpoints.CARS + id)
                 .then()
                 .log().all()
@@ -61,10 +49,9 @@ public class CarAdapter extends BaseAdapter {
 
     @Step("Отправка delete запроса для удаления автомобиля по id: {id}")
     public Car deleteCar(long id) {
-        getToken();
         return getSpec()
                 .when()
-                .header("Authorization", "Bearer " + token)
+                .header(AUTH_HEADER, BEARER_PREFIX + getValidToken())
                 .delete(BASE_URI + ApiEndpoints.CARS + id)
                 .then()
                 .log().all()
