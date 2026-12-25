@@ -3,23 +3,13 @@ package pages;
 import locators.iu.LoginLocators;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-
-public class LoginPage {
-
-    private final WebDriver driver;
-    private final WebDriverWait wait;
+public class LoginPage extends BasePage {
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(8));
-        PageFactory.initElements(driver, this);
+        super(driver);
     }
-
 
     public boolean isLogInMessageVisible() {
         try {
@@ -38,12 +28,10 @@ public class LoginPage {
     }
 
     public void clearFieldPlaceholderMail() {
-        //log.info("Clear field: {}", locator);
         driver.findElement(LoginLocators.elementPlaceholderMail()).clear();
     }
 
     public void typeIntoPlaceholderMail(String text) {
-        //log.info("Enter value: {}", text);
         driver.findElement(LoginLocators.elementPlaceholderMail()).sendKeys(text);
     }
 
@@ -67,12 +55,20 @@ public class LoginPage {
         }
     }
 
+    public String errorTextMessageEmptyEmail() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.errorMessageEmptyEmail())).getText();
+    }
+
     public boolean isErrorMessageIncorrectEmailVisible() {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.errorMessageIncorrectEmail())).isDisplayed();
         } catch (NoSuchElementException e) {
             return false;
         }
+    }
+
+    public String errorTextMessageIncorrectEmail() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(LoginLocators.errorMessageIncorrectEmail())).getText();
     }
 
     public boolean isPasskeyButtonSelectorVisible() {
@@ -144,12 +140,10 @@ public class LoginPage {
     }
 
     public void clearFieldPlaceholderPass() {
-        //log.info("Clear field: {}", locator);
         driver.findElement(LoginLocators.elementPlaceholderPass()).clear();
     }
 
     public void typeIntoPlaceholderPass(String text) {
-        //log.info("Enter value: {}", text);
         driver.findElement(LoginLocators.elementPlaceholderPass()).sendKeys(text);
     }
 

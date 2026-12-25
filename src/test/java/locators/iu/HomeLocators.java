@@ -52,4 +52,5 @@ public final class HomeLocators {
     }
 
     public static final String expected = "https://trello.com/pricing";
+    public static final String trelloUrl = "https://trello.com";
 }

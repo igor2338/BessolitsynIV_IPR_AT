@@ -1,30 +1,25 @@
 package tests.ui;
 
-import com.codeborne.selenide.Configuration;
+import framework.WebDriverFactory;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
 import locators.iu.HomeLocators;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.HomePage;
 
-import java.time.Duration;
-
 @Owner("Бессолицын Игорь")
-public class HomeTest extends BaseTest {
+public class HomeTest {
 
     private WebDriver driver;
     private HomePage homePage;
 
     @BeforeMethod
     public void setUp() {
-        driver = new ChromeDriver();
-        Configuration.headless = true;
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        driver = WebDriverFactory.createChrome();
         homePage = new HomePage(driver);
     }
 

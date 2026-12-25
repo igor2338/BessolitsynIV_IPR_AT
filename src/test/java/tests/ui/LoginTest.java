@@ -1,20 +1,18 @@
 package tests.ui;
 
-import com.codeborne.selenide.Configuration;
 import flow.HomeFlow;
 import flow.LoginFlow;
+import framework.WebDriverFactory;
 import io.qameta.allure.Description;
 import io.qameta.allure.Owner;
+import locators.iu.LoginLocators;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.LoginPage;
-
-import java.time.Duration;
 
 @Owner("Бессолицын Игорь")
 public class LoginTest extends BaseTest {
@@ -27,9 +25,7 @@ public class LoginTest extends BaseTest {
 
     @BeforeMethod
     public void setUp() {
-        driver = new ChromeDriver();
-        Configuration.headless = true;
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+        driver = WebDriverFactory.createChrome();
         homePage = new HomePage(driver);
         loginPage = new LoginPage(driver);
         homeFlow = new HomeFlow(homePage);
@@ -57,9 +53,19 @@ public class LoginTest extends BaseTest {
     @Description("Проверка сообщения пустого email")
     public void checkEmailEmptyTest() {
         homeFlow.openLoginForm();
-        loginFlow.enterEmailAndClickContinue("");
+        loginFlow.enterEmailAndClickContinue(LoginLocators.valueEmptyMail);
         Assert.assertTrue(loginPage.isErrorMessageEmptyEmailVisible(),
                 "после открытия страницы авторизации должно отобразиться поле для ввода email ");
+    }
+
+    @Test(testName = "Проверка текста сообщения пустого email",
+            description = "Проверка текста сообщения пустого email")
+    @Description("Проверка текста сообщения пустого email")
+    public void checkTextEmailEmptyTest() {
+        homeFlow.openLoginForm();
+        loginFlow.enterEmailAndClickContinue(LoginLocators.valueEmptyMail);
+        Assert.assertEquals(loginPage.errorTextMessageEmptyEmail(), LoginLocators.errorEmptyMailText,
+                "неверный текст сообщения об ошибке");
     }
 
     @Test(testName = "Проверка сообщения некорректного email",
@@ -67,9 +73,19 @@ public class LoginTest extends BaseTest {
     @Description("Проверка сообщения некорректного email")
     public void checkEmailIncorrectTest() {
         homeFlow.openLoginForm();
-        loginFlow.enterEmailAndClickContinue("#3e");
+        loginFlow.enterEmailAndClickContinue(LoginLocators.valueIncorrectMail);
         Assert.assertTrue(loginPage.isErrorMessageIncorrectEmailVisible(),
                 "Страница авторазации. Не отобразилась сообщение о некорректном email ");
+    }
+
+    @Test(testName = "Проверка текста сообщения некорректного email",
+            description = "Проверка текста сообщения некорректного email")
+    @Description("Проверка текста сообщения некорректного email")
+    public void checkTextEmailIncorrectTest() {
+        homeFlow.openLoginForm();
+        loginFlow.enterEmailAndClickContinue(LoginLocators.valueIncorrectMail);
+        Assert.assertEquals(loginPage.errorTextMessageIncorrectEmail(), LoginLocators.errorIncorrectMailText,
+                "неверный текст сообщения об ошибке");
     }
 
     @Test(testName = "Проверка чекбокса Запомнить меня",

@@ -1,15 +1,16 @@
 package locators.iu;
 
 import org.openqa.selenium.By;
-import utils.PropertyReader;
 
 public class LoginLocators {
 
     public LoginLocators() {
     }
 
-    protected final String trelloUser = System.getProperty("trelloUser", PropertyReader.getProperty("trelloUser"));
-    protected final String trelloPassword = System.getProperty("trelloPassword", PropertyReader.getProperty("trelloPassword"));
+    public static final String errorEmptyMailText = "Enter an email address";
+    public static final String errorIncorrectMailText = "Email address must contain text before and after an '@' symbol";
+    public static final String valueEmptyMail = "";
+    public static final String valueIncorrectMail = "#3e";
 
     public static By elementLogIn() {
         return By.cssSelector("a[data-testid = 'login']");

@@ -5,25 +5,16 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-
-public class HomePage {
-
-    private final WebDriver driver;
-    private final WebDriverWait wait;
+public class HomePage extends BasePage {
 
     public HomePage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(8));
-        PageFactory.initElements(driver, this);
+        super(driver);
     }
 
     public void open() {
-        driver.get("https://trello.com");
+        driver.get(HomeLocators.trelloUrl);
     }
 
     public boolean isButtonLogInVisible() {
